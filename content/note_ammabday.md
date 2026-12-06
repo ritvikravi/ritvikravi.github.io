@@ -7,7 +7,7 @@ summary: Happy birthday amma!
 ---
 Somewhere on a hard disk in our home, there is a version of me that doesn't know how lucky he is.
 
-He's three or four years old, and he has a favorite parent, and it isn't his mother. His dad is funny and plays with him and doesn't ask him to finish vegetables. His mother is warm, absolutely — but she is also the one who insists on the vegetables. She is, in the honest language of desi households, slightly more the disciplinarian. And so the three-year-old makes his preferences known with the diplomatic subtlety of a three-year-old.
+He's three or four years old, and he has a favorite parent, and it isn't his mother. His dad is funny and plays with him and doesn't ask him to finish vegetables. His mother is warm, absolutely; but she is also the one who insists on the vegetables. She is, in the honest language of desi households, slightly more the disciplinarian. And so the three-year-old makes his preferences known with the diplomatic subtlety of a three-year-old.
 
 I think about that version of me sometimes. I think about how my mother, who had left a full life to raise this unreasonable little person, never once made him feel like a burden for not choosing herself.
 
@@ -15,7 +15,7 @@ I think about that version of me sometimes. I think about how my mother, who had
 
 *New York, sometime in the late 2000s. She carried me through every unfamiliar space and made the weight look effortless.*
 
-She lost her father when I was four. She lost her mother when I was twelve. My sister was born the same year she lost her last parent — which means she walked into motherhood for the second time carrying a grief she never really put down, and she did it anyway, with the same steadiness she brought to everything.
+She lost her father when I was four. She lost her mother when I was twelve. My sister was born the same year she lost her mother, which means she walked into motherhood for the second time carrying a grief she never really put down, and she did it anyway, with the same steadiness she brought to everything.
 
 I did not understand this at twelve. I don't think I fully understood it until I started running into my own walls later in life. The bad grades, the project models that crashed, the specific despair of realizing that wanting an outcome very badly isn't a guarantee that you'll get it. And every single time I found myself spinning out, I noticed that underneath the anxiety, I still fundamentally believed things would eventually resolve.
 

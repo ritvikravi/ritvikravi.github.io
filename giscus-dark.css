@@ -1,0 +1,83 @@
+/* giscus comment theme for ritvikravi.space (dark). Loaded by giscus from
+   the live site; edit colours here to restyle the discussion section. */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap");
+
+main {
+  --color-prettylights-syntax-comment: #aeb8b1;
+  --color-prettylights-syntax-constant: #c4593d;
+  --color-prettylights-syntax-entity: #edf0e8;
+  --color-prettylights-syntax-keyword: #c4593d;
+  --color-prettylights-syntax-string: #aeb8b1;
+  --color-prettylights-syntax-variable: #edf0e8;
+  --color-btn-text: #edf0e8;
+  --color-btn-bg: #121817;
+  --color-btn-border: #39433f;
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #19211f;
+  --color-btn-hover-border: #edf0e8;
+  --color-btn-active-bg: #19211f;
+  --color-btn-active-border: #edf0e8;
+  --color-btn-selected-bg: #19211f;
+  --color-btn-primary-text: #121817;
+  --color-btn-primary-bg: #edf0e8;
+  --color-btn-primary-border: #edf0e8;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #c4593d;
+  --color-btn-primary-hover-border: #c4593d;
+  --color-btn-primary-selected-bg: #c4593d;
+  --color-btn-primary-selected-shadow: none;
+  --color-btn-primary-disabled-text: #aeb8b1;
+  --color-btn-primary-disabled-bg: #19211f;
+  --color-btn-primary-disabled-border: #39433f;
+  --color-action-list-item-default-hover-bg: #19211f;
+  --color-segmented-control-bg: #19211f;
+  --color-segmented-control-button-bg: #121817;
+  --color-segmented-control-button-selected-border: #39433f;
+  --color-fg-default: #edf0e8;
+  --color-fg-muted: #aeb8b1;
+  --color-fg-subtle: #aeb8b1;
+  --color-canvas-default: #121817;
+  --color-canvas-overlay: #19211f;
+  --color-canvas-inset: #19211f;
+  --color-canvas-subtle: #19211f;
+  --color-border-default: #39433f;
+  --color-border-muted: #39433f;
+  --color-neutral-muted: #39433f;
+  --color-accent-fg: #c4593d;
+  --color-accent-emphasis: #c4593d;
+  --color-accent-muted: #39433f;
+  --color-accent-subtle: #19211f;
+  --color-success-fg: #c4593d;
+  --color-attention-fg: #c4593d;
+  --color-attention-muted: #39433f;
+  --color-attention-subtle: #19211f;
+  --color-danger-fg: #c4593d;
+  --color-danger-muted: #39433f;
+  --color-danger-subtle: #19211f;
+  --color-primer-shadow-inset: none;
+  --color-scale-gray-1: #39433f;
+  --color-scale-blue-1: #19211f;
+  --color-social-reaction-bg-hover: #19211f;
+  --color-social-reaction-bg-reacted-hover: #19211f;
+
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  background: transparent;
+}
+
+main .pagination-loader-container { background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line-dark.svg"); }
+main .gsc-loading-image { background-image: url("https://github.githubassets.com/images/mona-loading-dark.gif"); }
+
+/* Square, hairline, no shadows: matches the rest of the site. Avatars stay round. */
+main *:not(img) { border-radius: 0 !important; box-shadow: none !important; }
+main .gsc-comment-box, main .gsc-comment > div { border-width: 1px; }
+main .gsc-comments-count, main .gsc-reactions-count {
+  font: 500 11px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #aeb8b1;
+}
+main .gsc-comment-author { font-weight: 500; }
+main .markdown { font-size: 15px; line-height: 1.6; }
+main .btn-primary { font-weight: 500; }

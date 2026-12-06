@@ -4,6 +4,7 @@ date: 2026-07-29
 tag: Research
 summary: Combining 3D stereoscopic vision, edge computing, and stochastic modeling to build a real-time ergonomic safety net for industrial workers.
 slug: ergonomics_HRC
+with: Dr. Govind Narayan Sahu
 ---
 
 _**NOTE:** If you're on mobile, click on an image to zoom!_

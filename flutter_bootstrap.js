@@ -37,8 +37,17 @@ if (!window._flutter) {
 _flutter.buildConfig = {"engineRevision":"72f2b18bb094f92f62a3113a8075240ebb59affa","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}]};
 
 
+// Same as Flutter's default bootstrap, but reports each loading stage to the
+// scale on the loading screen (see index.html).
+function reportProgress(fraction) {
+  if (window.__loaderProgress) window.__loaderProgress(fraction);
+}
+
 _flutter.loader.load({
-  serviceWorkerSettings: {
-    serviceWorkerVersion: "2843654482"
-  }
+  onEntrypointLoaded: async function (engineInitializer) {
+    reportProgress(0.6);
+    const appRunner = await engineInitializer.initializeEngine();
+    reportProgress(0.85);
+    await appRunner.runApp();
+  },
 });

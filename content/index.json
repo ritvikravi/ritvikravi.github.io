@@ -1,0 +1,15 @@
+[
+  {"source":"blog/icidtsm.md","collection":"research","status":"Research record","methods":["Edge AI","Ergonomics","Economic modelling"],"coverImage":"/images/edge_ai_economic_propagation.gif","featured":true,"published":true},
+  {"source":"project_737_max.md","collection":"research","status":"Working paper","methods":["Aerospace","Failure analysis","Controls"],"published":true},
+  {"source":"project_meche_fund.md","collection":"research","status":"Research essay","methods":["Industrial systems","Valuation","Thermal constraints"],"published":true},
+  {"source":"blog/engineering_superhero.md","collection":"writing","status":"Technical essay","methods":["Structural mechanics","Risk","Speculation"],"published":true},
+  {"source":"blog/meche_ai.md","collection":"writing","status":"Essay","methods":["Engineering practice","AI"],"published":true},
+  {"source":"blog/tedx_lead.md","collection":"writing","status":"Operations case study","methods":["Operations","Leadership","Event systems"],"coverImage":"/images/team_speakers.png","published":false},
+  {"source":"note_sportslove.md","collection":"notes","status":"Personal note","methods":["Sport","Reflections"],"coverImage":"/images/cartwheel.png","published":true},
+  {"source":"note_ammabday.md","collection":"notes","status":"Personal note","methods":["Family","Reflections"],"coverImage":"/images/amma-ny.png","published":true},
+  {"source":"note_em_dash.md","collection":"notes","status":"Observation","methods":["Writing","Technology"],"published":false},
+  {"source":"project_ebike.md","collection":"research","status":"In development","methods":["Product design","Manufacturing"],"published":false},
+  {"source":"project_home_gym.md","collection":"research","status":"In development","methods":["Mechatronics","Product design"],"published":false},
+  {"source":"project_jensen.md","collection":"research","status":"In development","methods":["Mechanisms","Optimisation"],"published":false},
+  {"source":"blog/interiit_lead.md","collection":"writing","status":"In development","methods":["Aerospace consulting"],"published":false}
+]

@@ -6,7 +6,7 @@
         <changefreq>weekly</changefreq>
     </url>
     <url>
-        <loc>https://ritvikravi.space/about_me</loc>
+        <loc>https://ritvikravi.space/about</loc>
         <priority>0.8</priority>
         <changefreq>monthly</changefreq>
     </url>
@@ -16,17 +16,17 @@
         <changefreq>weekly</changefreq>
     </url>
     <url>
-        <loc>https://ritvikravi.space/projects</loc>
+        <loc>https://ritvikravi.space/research</loc>
         <priority>0.9</priority>
         <changefreq>weekly</changefreq>
     </url>
     <url>
-        <loc>https://ritvikravi.space/projects/737_max</loc>
+        <loc>https://ritvikravi.space/research/737_max</loc>
         <priority>0.8</priority>
         <changefreq>monthly</changefreq>
     </url>
     <url>
-        <loc>https://ritvikravi.space/projects/mech_hedge_fund</loc>
+        <loc>https://ritvikravi.space/research/mech_hedge_fund</loc>
         <priority>0.8</priority>
         <changefreq>monthly</changefreq>
     </url>

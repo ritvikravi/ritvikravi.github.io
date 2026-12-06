@@ -4,13 +4,13 @@
   <base href="/">
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Primary Search Engine Meta Tags -->
-  <title>Ritvik Ravi | Systems Engineering & Hardware</title>
-  <meta name="title" content="Ritvik Ravi | Systems Engineering & Hardware">
-  <meta name="description" content="Mechanical Engineer. Systems Thinker. Deep dives into aerospace mechanics, hardware economics, and systems failure analysis.">
-  <meta name="keywords" content="Ritvik Ravi, Aerospace, Systems Engineering, Hardware, Mechanical Engineering, Flight Control">
+  <title>Ritvik Ravi | Independent Engineering Research</title>
+  <meta name="title" content="Ritvik Ravi | Independent Engineering Research">
+  <meta name="description" content="Independent engineering research across physical systems, computation, and industry.">
+  <meta name="keywords" content="Ritvik Ravi, mechanical engineering, aerospace, systems engineering, hardware, research">
   <meta name="author" content="Ritvik Ravi">
 
   <!-- Canonical URL -->
@@ -19,8 +19,8 @@
   <!-- Open Graph / WhatsApp / Facebook / LinkedIn Cards -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ritvikravi.space/">
-  <meta property="og:title" content="Ritvik Ravi | Systems Engineering & Hardware">
-  <meta property="og:description" content="Mechanical Engineer. Systems Thinker. Deep dives into aerospace mechanics, hardware economics, and systems failure analysis.">
+  <meta property="og:title" content="Ritvik Ravi | Independent Engineering Research">
+  <meta property="og:description" content="Independent engineering research across physical systems, computation, and industry.">
   <meta property="og:image" content="https://ritvikravi.space/icons/Icon-512.png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
@@ -28,8 +28,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://ritvikravi.space/">
-  <meta name="twitter:title" content="Ritvik Ravi | Systems Engineering & Hardware">
-  <meta name="twitter:description" content="Mechanical Engineer. Systems Thinker. Deep dives into aerospace mechanics, hardware economics, and systems failure analysis.">
+  <meta name="twitter:title" content="Ritvik Ravi | Independent Engineering Research">
+  <meta name="twitter:description" content="Independent engineering research across physical systems, computation, and industry.">
   <meta name="twitter:image" content="https://ritvikravi.space/icons/Icon-512.png">
 
   <!-- Google Analytics 4 (gtag.js) -->
@@ -61,64 +61,115 @@
     })();
   </script>
 
+  <!-- Start fetching the app and its engine as early as possible -->
+  <link rel="preload" href="main.dart.js" as="script">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Match the visitor's saved light/dark choice before anything paints -->
+  <script>
+    (function () {
+      var dark = true;
+      try { dark = localStorage.getItem('flutter.isDark') !== 'false'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+
   <style>
+    :root { --bg: #121817; --ink: #edf0e8; --muted: #aeb8b1; --rule: #39433f; --signal: #b5482d; }
+    :root[data-theme="light"] { --bg: #f5f2e9; --ink: #18201f; --muted: #58615d; --rule: #c8c7bf; }
+
     html, body, flutter-view, flt-glass-pane {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: #1E1E1E;
+      background-color: var(--bg);
       /* Forces mobile hardware compositor to handle touch scrolling natively */
-      touch-action: pan-y !important;
+      touch-action: pan-y pinch-zoom !important;
       -webkit-overflow-scrolling: touch !important;
     }
 
     #loading-container {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0;
       display: flex;
       justify-content: center;
       align-items: center;
-      background-color: #1E1E1E;
+      background-color: var(--bg);
       z-index: 9999;
-      transition: opacity 0.3s ease-out;
+      transition: opacity 0.35s ease-out;
     }
 
-    .pulsing-dot {
-      width: 48px;
-      height: 48px;
-      background-color: #D9453C;
-      border-radius: 50%;
-      animation: pulse 1.4s infinite ease-in-out;
+    .loader { width: 200px; }
+
+    .loader-name {
+      color: var(--ink);
+      font: 400 21px/1.2 "Source Serif 4", Georgia, "Times New Roman", serif;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
     }
 
-    @keyframes pulse {
-      0% { transform: scale(0.8); opacity: 0.4; }
-      50% { transform: scale(1.15); opacity: 1; }
-      100% { transform: scale(0.8); opacity: 0.4; }
+    /* A measured scale: hairline, ten ticks, and a fill that reports real
+       loading stages rather than spinning. */
+    .loader-scale { position: relative; height: 7px; }
+    .loader-scale::before {
+      content: "";
+      position: absolute; left: 0; right: 0; bottom: 0;
+      height: 1px; background: var(--rule);
+    }
+    .loader-scale::after {
+      content: "";
+      position: absolute; left: 0; right: 0; bottom: 1px; height: 6px;
+      background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 10%);
+      opacity: .9;
+    }
+    .loader-fill {
+      position: absolute; left: 0; bottom: 0;
+      height: 1px; width: 0;
+      background: var(--signal);
+      transition: width 4.5s cubic-bezier(.1, .7, .3, 1);
+      z-index: 1;
+    }
+    .loader-fill.stage { transition-duration: .7s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader-fill, .loader-fill.stage { transition: none; }
     }
   </style>
 
-  <!-- Script to dismiss loader overlay as soon as Flutter renders the first frame -->
   <script>
+    window.__loaderProgress = function (fraction) {
+      var fill = document.getElementById('loader-fill');
+      if (!fill) return;
+      fill.classList.add('stage');
+      fill.style.width = (fraction * 100) + '%';
+    };
     window.addEventListener('flutter-first-frame', function () {
+      window.__loaderProgress(1);
       var loader = document.getElementById('loading-container');
-      if (loader) {
+      if (!loader) return;
+      setTimeout(function () {
         loader.style.opacity = '0';
-        setTimeout(function() {
-          loader.remove();
-        }, 300);
-      }
+        setTimeout(function () { loader.remove(); }, 350);
+      }, 150);
     });
   </script>
 </head>
 <body>
-<div id="loading-container">
-  <div class="pulsing-dot"></div>
+<div id="loading-container" aria-label="Loading">
+  <div class="loader">
+    <div class="loader-name">Ritvik Ravi</div>
+    <div class="loader-scale"><div class="loader-fill" id="loader-fill"></div></div>
+  </div>
 </div>
+<script>
+  // Slow creep while the app downloads; real stages take over from there.
+  requestAnimationFrame(function () {
+    var fill = document.getElementById('loader-fill');
+    if (fill && !fill.classList.contains('stage')) fill.style.width = '38%';
+  });
+</script>
 <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
