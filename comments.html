@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Comments</title>
+  <!-- No inner scrollbar: the article resizes this frame to fit its content. -->
+  <style>html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }</style>
+</head>
+<body>
+<!--
+  giscus comments for one record, shown inside each article in a frame.
+
+  giscus expects to run on an ordinary web page: on sign-in it rewrites the
+  page's history entry and searches the whole document for its container.
+  Inside the Flutter app that breaks Flutter's navigation, so giscus runs here,
+  in its own page, instead.
+
+  URL parameters (set by lib/presentation/widgets/comment_thread.dart):
+    term   the record's slug; one GitHub Discussion per slug
+    back   the article's path, e.g. /research/ergonomics_HRC
+    theme  "dark" or "light"
+-->
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+
+  // Only plain site paths are accepted as the return address.
+  var back = params.get('back') || '/';
+  if (!/^\/[A-Za-z0-9_\-\/]*$/.test(back) || back.indexOf('//') !== -1) back = '/';
+
+  // After GitHub sign-in, giscus sends the visitor to this page at the top
+  // level with ?giscus=<session>. Store the session where giscus looks for it
+  // (same as giscus's own client) and return to the article.
+  if (window.top === window) {
+    var session = params.get('giscus');
+    if (session) {
+      try { localStorage.setItem('giscus-session', JSON.stringify(session)); } catch (e) {}
+    }
+    location.replace(back);
+    return;
+  }
+
+  var term = params.get('term') || '';
+  var mode = params.get('theme') === 'light' ? 'light' : 'dark';
+
+  // The custom themes in giscus-*.css are fetched by giscus itself, so they
+  // only work from the public https site; locally use giscus's built-in ones.
+  function themeFor(m) {
+    return location.protocol === 'https:'
+      ? location.origin + '/giscus-' + m + '.css'
+      : 'noborder_' + m;
+  }
+
+  // Report this page's height so the article can size the frame to fit.
+  function reportHeight() {
+    parent.postMessage({ ritvikComments: { height: document.documentElement.scrollHeight } }, location.origin);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(reportHeight).observe(document.body);
+
+  // The article tells us when the site switches light/dark mode.
+  window.addEventListener('message', function (event) {
+    if (event.origin !== location.origin || event.source !== parent) return;
+    var data = event.data && event.data.ritvikComments;
+    if (!data || !data.theme) return;
+    var frame = document.querySelector('iframe.giscus-frame');
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: themeFor(data.theme === 'light' ? 'light' : 'dark') } } },
+        'https://giscus.app');
+    }
+  });
+
+  fetch('/comments-config.json', { cache: 'no-cache' })
+    .then(function (response) { return response.json(); })
+    .then(function (config) {
+      var attributes = {
+        'data-repo': config.repo,
+        'data-repo-id': config.repoId,
+        'data-category': config.category,
+        'data-category-id': config.categoryId,
+        'data-mapping': 'specific',
+        'data-term': term,
+        'data-strict': '1',
+        'data-reactions-enabled': '1',
+        'data-emit-metadata': '0',
+        'data-input-position': 'top',
+        'data-theme': themeFor(mode),
+        'data-lang': 'en'
+      };
+      var script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      Object.keys(attributes).forEach(function (name) { script.setAttribute(name, attributes[name]); });
+      document.body.appendChild(script);
+    });
+})();
+</script>
+</body>
+</html>
